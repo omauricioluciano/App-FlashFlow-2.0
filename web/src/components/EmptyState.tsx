@@ -1,4 +1,4 @@
-import emptyIcon from "../../../img/reio_cinza.png";
+import emptyIcon from "../assets/reio_cinza.png";
 
 interface EmptyStateProps {
   selectedCategory: string;

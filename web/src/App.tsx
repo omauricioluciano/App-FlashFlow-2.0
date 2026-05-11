@@ -4,7 +4,7 @@ import { DeleteModal } from "./components/DeleteModal";
 import { EmptyState } from "./components/EmptyState";
 import { FlashcardGrid } from "./components/FlashcardGrid";
 import { FlashcardModal } from "./components/FlashcardModal";
-import brandIcon from "../../img/raio_branco.png";
+import brandIcon from "./assets/raio_branco.png";
 import {
   createFlashcard,
   deleteFlashcard,

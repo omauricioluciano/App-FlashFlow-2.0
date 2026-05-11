@@ -1,4 +1,4 @@
-import deleteQuestionIcon from "../../../img/question_delete.png";
+import deleteQuestionIcon from "../assets/question_delete.png";
 
 interface DeleteModalProps {
   isOpen: boolean;

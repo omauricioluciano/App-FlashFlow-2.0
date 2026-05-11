@@ -1,8 +1,8 @@
 import { useEffect, useState, type FormEvent } from "react";
 import type { Flashcard, FlashcardPayload } from "../types";
-import questionIcon from "../../../img/duvida.png";
-import answerIcon from "../../../img/resposta.png";
-import selectIcon from "../../../img/select.png";
+import questionIcon from "../assets/duvida.png";
+import answerIcon from "../assets/resposta.png";
+import selectIcon from "../assets/select.png";
 
 interface FlashcardModalProps {
   categories: string[];

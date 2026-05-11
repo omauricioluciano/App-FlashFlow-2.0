@@ -1,7 +1,7 @@
 import type { Flashcard } from "../types";
-import flipIcon from "../../../img/button_vira.png";
-import deleteIcon from "../../../img/delete.png";
-import editIcon from "../../../img/edit.png";
+import flipIcon from "../assets/button_vira.png";
+import deleteIcon from "../assets/delete.png";
+import editIcon from "../assets/edit.png";
 
 interface FlashcardItemProps {
   flashcard: Flashcard;
