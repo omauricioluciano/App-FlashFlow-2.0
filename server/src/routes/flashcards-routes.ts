@@ -17,7 +17,8 @@ flashcardsRouter.get("/categories", (_request, response) => {
 flashcardsRouter.get("/flashcards", (request, response) => {
   try {
     const category = typeof request.query.category === "string" ? request.query.category : undefined;
-    const flashcards = getFlashcards(category);
+    const owner = typeof request.query.owner === "string" ? request.query.owner : undefined;
+    const flashcards = getFlashcards(category, owner);
 
     return response.json({ flashcards });
   } catch (error) {

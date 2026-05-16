@@ -3,8 +3,10 @@ import { FlashcardItem } from "./FlashcardItem";
 
 interface FlashcardGridProps {
   flashcards: Flashcard[];
+  difficultIds: string[];
   flippedIds: string[];
   onFlip: (id: string) => void;
+  onToggleDifficult: (id: string) => void;
   onEdit: (flashcard: Flashcard) => void;
   onDelete: (flashcard: Flashcard) => void;
   onCreate: () => void;
@@ -12,8 +14,10 @@ interface FlashcardGridProps {
 
 export function FlashcardGrid({
   flashcards,
+  difficultIds,
   flippedIds,
   onFlip,
+  onToggleDifficult,
   onEdit,
   onDelete,
   onCreate
@@ -24,8 +28,10 @@ export function FlashcardGrid({
         <FlashcardItem
           key={flashcard.id}
           flashcard={flashcard}
+          isDifficult={difficultIds.includes(flashcard.id)}
           isFlipped={flippedIds.includes(flashcard.id)}
           onFlip={onFlip}
+          onToggleDifficult={onToggleDifficult}
           onEdit={onEdit}
           onDelete={onDelete}
         />

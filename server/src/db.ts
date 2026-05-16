@@ -15,7 +15,15 @@ db.exec(`
     question TEXT NOT NULL,
     answer TEXT NOT NULL,
     category TEXT NOT NULL,
+    owner TEXT,
     created_at TEXT NOT NULL
   )
 `);
+
+// Ensure owner column exists for older databases
+try {
+  db.exec(`ALTER TABLE flashcards ADD COLUMN owner TEXT`);
+} catch {
+  // ignore if column already exists
+}
 

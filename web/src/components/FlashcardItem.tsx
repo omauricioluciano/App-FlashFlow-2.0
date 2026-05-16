@@ -5,18 +5,36 @@ import editIcon from "../assets/edit.png";
 
 interface FlashcardItemProps {
   flashcard: Flashcard;
+  isDifficult: boolean;
   isFlipped: boolean;
   onFlip: (id: string) => void;
+  onToggleDifficult: (id: string) => void;
   onEdit: (flashcard: Flashcard) => void;
   onDelete: (flashcard: Flashcard) => void;
 }
 
-export function FlashcardItem({ flashcard, isFlipped, onFlip, onEdit, onDelete }: FlashcardItemProps) {
+export function FlashcardItem({
+  flashcard,
+  isDifficult,
+  isFlipped,
+  onFlip,
+  onToggleDifficult,
+  onEdit,
+  onDelete
+}: FlashcardItemProps) {
   return (
-    <article className="study-card">
+    <article className={isDifficult ? "study-card difficult" : "study-card"}>
       <div className="card-topbar">
         <span className="category-badge">{flashcard.category}</span>
         <div className="card-top-actions">
+          <button
+            type="button"
+            className={isDifficult ? "difficulty-button active" : "difficulty-button"}
+            onClick={() => onToggleDifficult(flashcard.id)}
+            aria-label={isDifficult ? "Remover dos dificeis" : "Marcar como dificil"}
+          >
+            !
+          </button>
           <button type="button" className="icon-button" onClick={() => onEdit(flashcard)} aria-label="Editar flashcard">
             <img src={editIcon} alt="" />
           </button>

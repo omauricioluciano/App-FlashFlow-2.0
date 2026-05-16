@@ -7,6 +7,7 @@ interface CreateFlashcardInput {
   question: string;
   answer: string;
   category: Category;
+  owner?: string;
 }
 
 interface UpdateFlashcardInput extends CreateFlashcardInput {
@@ -14,27 +15,41 @@ interface UpdateFlashcardInput extends CreateFlashcardInput {
 }
 
 const selectAllStatement = db.prepare(`
-  SELECT id, question, answer, category, created_at
+  SELECT id, question, answer, category, owner, created_at
   FROM flashcards
   ORDER BY datetime(created_at) DESC
 `);
 
 const selectByCategoryStatement = db.prepare(`
-  SELECT id, question, answer, category, created_at
+  SELECT id, question, answer, category, owner, created_at
   FROM flashcards
   WHERE category = ?
   ORDER BY datetime(created_at) DESC
 `);
 
+const selectAllByOwnerStatement = db.prepare(`
+  SELECT id, question, answer, category, owner, created_at
+  FROM flashcards
+  WHERE owner = ?
+  ORDER BY datetime(created_at) DESC
+`);
+
+const selectByCategoryAndOwnerStatement = db.prepare(`
+  SELECT id, question, answer, category, owner, created_at
+  FROM flashcards
+  WHERE category = ? AND owner = ?
+  ORDER BY datetime(created_at) DESC
+`);
+
 const selectByIdStatement = db.prepare(`
-  SELECT id, question, answer, category, created_at
+  SELECT id, question, answer, category, owner, created_at
   FROM flashcards
   WHERE id = ?
 `);
 
 const insertStatement = db.prepare(`
-  INSERT INTO flashcards (id, question, answer, category, created_at)
-  VALUES (@id, @question, @answer, @category, @created_at)
+  INSERT INTO flashcards (id, question, answer, category, owner, created_at)
+  VALUES (@id, @question, @answer, @category, @owner, @created_at)
 `);
 
 const updateStatement = db.prepare(`
@@ -50,7 +65,15 @@ const deleteStatement = db.prepare(`
   WHERE id = ?
 `);
 
-export function listFlashcards(category?: Category): Flashcard[] {
+export function listFlashcards(category?: Category, owner?: string): Flashcard[] {
+  if (owner) {
+    if (category) {
+      return selectByCategoryAndOwnerStatement.all(category, owner) as Flashcard[];
+    }
+
+    return selectAllByOwnerStatement.all(owner) as Flashcard[];
+  }
+
   if (category) {
     return selectByCategoryStatement.all(category) as Flashcard[];
   }
@@ -68,6 +91,7 @@ export function createFlashcard(input: CreateFlashcardInput): Flashcard {
     question: input.question,
     answer: input.answer,
     category: input.category,
+    owner: input.owner ?? null,
     created_at: new Date().toISOString()
   };
 

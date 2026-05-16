@@ -37,6 +37,16 @@ async function parseResponse<T>(response: Response): Promise<T> {
   return response.json() as Promise<T>;
 }
 
+function readStoredUser() {
+  const stored = localStorage.getItem("flashflow:user");
+  if (!stored) return null;
+  try {
+    return JSON.parse(stored) as { name: string; email: string };
+  } catch {
+    return null;
+  }
+}
+
 export async function fetchCategories() {
   const response = await apiFetch("/categories");
   const data = await parseResponse<{ categories: string[] }>(response);
@@ -44,19 +54,26 @@ export async function fetchCategories() {
 }
 
 export async function fetchFlashcards(category?: string) {
-  const query = category && category !== "Tudo" ? `?category=${encodeURIComponent(category)}` : "";
+  const user = readStoredUser();
+  const params = new URLSearchParams();
+  if (category && category !== "Tudo") params.set("category", category);
+  if (user?.email) params.set("owner", user.email);
+  const query = params.toString() ? `?${params.toString()}` : "";
   const response = await apiFetch(`/flashcards${query}`);
   const data = await parseResponse<{ flashcards: Flashcard[] }>(response);
   return data.flashcards;
 }
 
 export async function createFlashcard(payload: FlashcardPayload) {
+  const user = readStoredUser();
+  const payloadWithOwner = { ...payload, owner: user?.email };
+
   const response = await apiFetch("/flashcards", {
     method: "POST",
     headers: {
       "Content-Type": "application/json"
     },
-    body: JSON.stringify(payload)
+    body: JSON.stringify(payloadWithOwner)
   });
 
   const data = await parseResponse<{ flashcard: Flashcard }>(response);
@@ -64,12 +81,15 @@ export async function createFlashcard(payload: FlashcardPayload) {
 }
 
 export async function updateFlashcard(id: string, payload: FlashcardPayload) {
+  const user = readStoredUser();
+  const payloadWithOwner = { ...payload, owner: user?.email };
+
   const response = await apiFetch(`/flashcards/${id}`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json"
     },
-    body: JSON.stringify(payload)
+    body: JSON.stringify(payloadWithOwner)
   });
 
   const data = await parseResponse<{ flashcard: Flashcard }>(response);

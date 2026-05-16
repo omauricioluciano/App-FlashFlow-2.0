@@ -13,6 +13,10 @@ const flashcardSchema = z.object({
   category: z.string().trim().min(1, "A categoria e obrigatoria.")
 });
 
+const createSchema = flashcardSchema.extend({
+  owner: z.string().trim().min(1, "Owner e obrigatorio.")
+});
+
 function assertCategory(category: string): Category {
   if (!categorySet.has(category)) {
     throw new Error(`Categoria invalida. Use uma das categorias pre-definidas: ${CATEGORIES.join(", ")}`);
@@ -25,22 +29,23 @@ export function getCategories() {
   return CATEGORIES;
 }
 
-export function getFlashcards(category?: string) {
+export function getFlashcards(category?: string, owner?: string) {
   if (!category) {
-    return listFlashcards();
+    return listFlashcards(undefined, owner);
   }
 
   const parsedCategory = assertCategory(category);
-  return listFlashcards(parsedCategory);
+  return listFlashcards(parsedCategory, owner);
 }
 
 export function createFlashcardService(payload: unknown) {
-  const parsed = flashcardSchema.parse(payload);
+  const parsed = createSchema.parse(payload);
 
   return createFlashcard({
     question: parsed.question,
     answer: parsed.answer,
-    category: assertCategory(parsed.category)
+    category: assertCategory(parsed.category),
+    owner: parsed.owner
   });
 }
 

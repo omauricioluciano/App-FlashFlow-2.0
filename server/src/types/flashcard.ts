@@ -5,6 +5,7 @@ export interface Flashcard {
   question: string;
   answer: string;
   category: Category;
+  owner?: string | null;
   created_at: string;
 }
 
